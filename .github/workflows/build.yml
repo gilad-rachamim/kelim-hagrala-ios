@@ -1,0 +1,51 @@
+name: build
+on:
+  push:
+    branches-ignore: [tests]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -project Hagrala.xcodeproj -scheme Hagrala -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build | tail -60
+      - name: Run in simulator
+        run: |
+          mkdir -p shots
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/Hagrala.app
+          APP=com.hakelim.hagrala
+          xcrun simctl launch --console-pty "$DEVICE" $APP -selftest | tee shots/selftest.txt
+          grep -q "SELFTEST OK" shots/selftest.txt
+          shoot() {
+            name=$1; shift
+            xcrun simctl terminate "$DEVICE" $APP || true
+            xcrun simctl launch "$DEVICE" $APP "$@"
+            sleep 6
+            xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
+          }
+          sleep 5
+          shoot 0-first-launch
+          shoot 1-wheel -seenGuide YES
+          shoot 2-result -seenGuide YES -demo result
+          shoot 3-lists -seenGuide YES -demo lists
+          shoot 4-fingers -seenGuide YES -demo fingers
+          shoot 5-fingers-winner -seenGuide YES -demo fingersResult
+          shoot 6-fingers-teams -seenGuide YES -demo fingersTeams
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
