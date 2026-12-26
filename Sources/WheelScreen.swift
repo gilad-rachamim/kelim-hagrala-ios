@@ -75,7 +75,8 @@ struct WheelScreen: View {
                 HStack {
                     Image(systemName: "list.bullet")
                     Text(verbatim: "\(store.selected.title) · \(Draw.namesLabel(labels.count))")
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
                     Spacer()
                     Text("עריכה").bold()
                 }
