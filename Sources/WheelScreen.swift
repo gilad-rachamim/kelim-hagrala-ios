@@ -62,7 +62,7 @@ struct WheelScreen: View {
         }
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement()
-        .accessibilityLabel("גלגל עם \(labels.count) שמות")
+        .accessibilityLabel("גלגל עם \(Draw.namesLabel(labels.count))")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { spin() }
     }
@@ -74,7 +74,7 @@ struct WheelScreen: View {
             } label: {
                 HStack {
                     Image(systemName: "list.bullet")
-                    Text(verbatim: "\(store.selected.title) · \(labels.count) שמות")
+                    Text(verbatim: "\(store.selected.title) · \(Draw.namesLabel(labels.count))")
                         .lineLimit(1)
                     Spacer()
                     Text("עריכה").bold()
