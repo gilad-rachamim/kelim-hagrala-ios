@@ -19,7 +19,7 @@ struct ListsView: View {
                                         .foregroundStyle(Palette.purple)
                                     VStack(alignment: .leading) {
                                         Text(list.title).font(.headline).foregroundStyle(.primary)
-                                        Text(verbatim: "\(list.names.count) שמות").font(.subheadline).foregroundStyle(.secondary)
+                                        Text(verbatim: Draw.namesLabel(list.names.count)).font(.subheadline).foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                 }
@@ -86,7 +86,7 @@ struct EditListView: View {
             } header: {
                 Text("שמות")
             } footer: {
-                Text(verbatim: "אפשר להדביק הרבה שמות יחד: שם בכל שורה, או עם פסיקים. \(names.count) שמות (עד \(Draw.maxNames)).")
+                Text(verbatim: "אפשר להדביק הרבה שמות יחד: שם בכל שורה, או עם פסיקים. \(Draw.namesLabel(names.count)) (עד \(Draw.maxNames)).")
             }
         }
         .navigationTitle(list.names.isEmpty ? "רשימה חדשה" : "עריכת רשימה")

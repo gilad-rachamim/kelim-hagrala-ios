@@ -235,7 +235,7 @@ struct FingersScreen: View {
             } else {
                 Text(verbatim: model.countingSince != nil ? "לא להרים את האצבעות..."
                      : (model.fingers.isEmpty ? "מיזם הכלים של גילעד רחמים"
-                        : "\(model.fingers.count) אצבעות. צריך לפחות \(model.needed)."))
+                        : "\(Draw.fingersLabel(model.fingers.count)). צריך לפחות \(model.needed)."))
                     .font(.headline)
                     .foregroundStyle(.white)
             }

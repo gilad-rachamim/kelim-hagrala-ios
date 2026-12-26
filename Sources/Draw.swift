@@ -5,6 +5,10 @@ enum Draw {
     static let maxNames = 200
     static let maxNameLength = 40
 
+    static func namesLabel(_ n: Int) -> String { n == 1 ? "שם אחד" : "\(n) שמות" }
+
+    static func fingersLabel(_ n: Int) -> String { n == 1 ? "אצבע אחת" : "\(n) אצבעות" }
+
     /// מפרק טקסט מודבק לשמות: שורה, פסיק, נקודה-פסיק או טאב. מוריד מספור ותבליטים.
     static func parseNames(_ text: String) -> [String] {
         let separators = CharacterSet.newlines.union(CharacterSet(charactersIn: ",;\t"))
