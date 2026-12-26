@@ -46,6 +46,7 @@ struct ListsView: View {
                     }
                 }
             }
+            .tint(Palette.purple)
             .navigationTitle("הרשימות שלי")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

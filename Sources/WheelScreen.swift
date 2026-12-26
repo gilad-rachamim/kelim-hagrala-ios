@@ -109,7 +109,8 @@ struct WheelScreen: View {
 
     private func resultCard(_ name: String) -> some View {
         ZStack {
-            Color.black.opacity(0.55).ignoresSafeArea()
+            // ההכהיה חורגת מגבולות המסך, כדי לכסות גם את הכותרת
+            Color.black.opacity(0.55).padding(-300)
             VStack(spacing: 16) {
                 Text("הגלגל בחר")
                     .font(.headline)
