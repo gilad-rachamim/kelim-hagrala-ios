@@ -99,13 +99,13 @@ final class HagralaUITests: XCTestCase {
 
     func testSpinShowsWinnerAndRemoves() {
         launch()
-        audit("1-wheel")
         XCTAssertTrue(spinButton.isHittable, "כפתור הסיבוב מחוץ למסך")
         let toggle = app.switches["להוציא את מי שנבחר"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 10))
         let inner = toggle.switches.firstMatch
         if inner.exists { inner.tap() } else { toggle.tap() }
         XCTAssertEqual(toggle.value as? String, "1", "המתג לא נדלק")
+        audit("1-wheel")
         _ = spinAndWait(example)
         audit("5-winner")
         XCTAssertTrue(app.buttons["שיתוף התוצאה"].isHittable)
