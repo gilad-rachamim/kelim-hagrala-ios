@@ -57,6 +57,11 @@ struct BigButtonStyle: ButtonStyle {
         configuration.label
             .font(.title2.weight(.heavy))
             .foregroundStyle(Palette.deep)
+            // בטקסט גדול: עד שתי שורות ומקטינים, במקום לחתוך
+            .lineLimit(2)
+            .minimumScaleFactor(0.6)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, minHeight: 58)
             .background(Palette.yellow, in: Capsule())
             .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)

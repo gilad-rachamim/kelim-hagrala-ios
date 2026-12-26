@@ -17,6 +17,12 @@ final class HagralaTests: XCTestCase {
         XCTAssertEqual(Draw.parseNames(Array(repeating: "א", count: 500).joined(separator: "\n")).count, Draw.maxNames)
     }
 
+    func testHebrewSingular() {
+        XCTAssertEqual(Draw.namesLabel(1), "שם אחד")
+        XCTAssertEqual(Draw.namesLabel(8), "8 שמות")
+        XCTAssertEqual(Draw.fingersLabel(1), "אצבע אחת")
+    }
+
     func testWinnersAndTeams() {
         var rng = SeededGenerator(state: 7)
         for count in 1...30 {
