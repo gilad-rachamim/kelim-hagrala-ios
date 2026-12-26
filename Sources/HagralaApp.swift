@@ -6,6 +6,10 @@ struct HagralaApp: App {
 
     init() {
         #if DEBUG
+        // בדיקות ענן: מתחילים בלי מצב שמור
+        if ProcessInfo.processInfo.environment["UITEST_RESET"] == "1", let id = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: id)
+        }
         if ProcessInfo.processInfo.arguments.contains("-selftest") { SelfTest.run() }
         #endif
     }
